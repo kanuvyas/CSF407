@@ -7,13 +7,6 @@
 - Expect the path length to be around 18 to 22: the straight-line distance is 18 and the wall at column 6 of the top row forces a detour.
 - Expect a search algorithm such as BFS. I was not sure whether the LLM would pick BFS, DFS or A*.
 
-## Prompt actually used
-
-I gave Claude the lab handout as a PDF and asked it to complete the whole lab and build a submission folder. The handout's suggested prompt was not pasted separately. The specification Claude worked from, written out in full:
-
-> Write a well-documented Python program (standard library only) implementing a goal-based agent for the warehouse navigation problem. Represent the warehouse as a two-dimensional grid. Find a collision-free, shortest path from S to G with moves Up, Down, Left, Right. Break ties in the order Up, Down, Left, Right. Reject malformed maps. Print the path (as actions and as a drawn map), or a clear message if no path exists. Explain which search algorithm was used and why.
-
-This specification is an after-the-fact record of what was built. It is tighter than the handout's suggested prompt (it adds "shortest", the tie-break and map validation).
 
 ## Iterations
 
