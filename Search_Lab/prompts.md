@@ -59,10 +59,4 @@ Why is Manhattan distance an appropriate heuristic when the robot can only move
 horizontally and vertically, one cell at a time, with cost 1 per move?
 ```
 
-Summary of the answer (Claude's, shortened): each move changes either the row or the
-column by exactly 1, so at least |dr| + |dc| moves are needed even with no obstacles;
-obstacles can only add moves. So h never overestimates (admissible). It is also
-consistent, since one move changes h by at most 1 and costs 1.
 
-I did not ask the LLM what happens with h = 0, Euclidean or 2 x Manhattan; those were
-answered by running the experiments (REPORT.md, Task 6).
