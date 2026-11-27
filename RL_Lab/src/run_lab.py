@@ -1,9 +1,10 @@
-"""Run every experiment, then write results.txt and the four figures.
+"""Run every experiment, then write results/run_output.txt and the four figures.
 
-    python run_lab.py
+    python src/run_lab.py
 """
 import contextlib
 import platform
+from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
@@ -17,6 +18,7 @@ import q_learning as ql
 
 BLUE, ORANGE = "#0072B2", "#D55E00"
 WINDOW = 50
+RESULTS = Path(__file__).resolve().parent.parent / "results"
 TWO_RUNS = [(7, 60_000), (8, 60_000), (7, 120_000)]  # first entry is the required run
 ALT_SINGLE = (0, 0)
 ALT_PAIR = ((0, 0), (4, 4))
@@ -152,8 +154,8 @@ def main():
           f"mean steps if successful={np.mean(ok) if ok else float('nan'):.2f} "
           f"invalid total={sum(x['invalid'] for x in rand)} "
           f"mean per episode={np.mean([x['invalid'] for x in rand]):.2f}")
-    training_plot(qlog, "q_learning_training.png", "Tabular Q-learning")
-    single_plot(q_res, "q_greedy_trajectory.png")
+    training_plot(qlog, RESULTS / "q_learning_training.png", "Tabular Q-learning")
+    single_plot(q_res, RESULTS / "q_greedy_trajectory.png")
 
     print("\n=== Optional: exploration study (1500 episodes each) ===")
     for seed in (7, 8, 9):
@@ -175,7 +177,7 @@ def main():
     table = dqn.q_table_from_net(net)
     describe_single("Greedy DQN, start (2,0)", ql.evaluate_greedy(table))
     describe_single("Greedy DQN, start (0,0)", ql.evaluate_greedy(table, ALT_SINGLE))
-    training_plot(log, "dqn_training.png", "One-robot DQN")
+    training_plot(log, RESULTS / "dqn_training.png", "One-robot DQN")
     print("  Q-values at (2,0) [up, down, left, right, wait]")
     print("    table:", np.round(q[10], 3), "\n    DQN:  ", np.round(table[10], 3))
 
@@ -190,11 +192,12 @@ def main():
         describe_two("Greedy, default starts", res)
         describe_two("Greedy, A=(0,0) B=(4,4)", dqn.evaluate_two(net, ALT_PAIR))
         plotted.append(((seed, budget), res))
-    two_robot_plot(plotted, "two_robot_trajectory.png")
+    two_robot_plot(plotted, RESULTS / "two_robot_trajectory.png")
 
 
 if __name__ == "__main__":
-    with open("results.txt", "w") as f, contextlib.redirect_stdout(f):
+    RESULTS.mkdir(exist_ok=True)
+    log = RESULTS / "run_output.txt"
+    with log.open("w") as f, contextlib.redirect_stdout(f):
         main()
-    with open("results.txt") as f:
-        print(f.read())
+    print(log.read_text())

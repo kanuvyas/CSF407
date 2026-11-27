@@ -1,7 +1,7 @@
 """DQN for one robot (Part II) and a joint controller for two robots (Part III).
 
-    python dqn.py single
-    python dqn.py two
+    python src/dqn.py single
+    python src/dqn.py two
 """
 import argparse
 import copy

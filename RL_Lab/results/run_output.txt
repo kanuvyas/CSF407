@@ -239,39 +239,3 @@ Greedy, A=(0,0) B=(4,4): success | success=True collision=False timeout=False st
    7  (2, 4)   (2, 2)   right  left   -0.1
    8  (2, 4)   (2, 1)   down   left   -0.1
    9  (2, 4)   (2, 0)   down   left   +9.9
-
-=== Tests (python -m pytest -v test_rl_lab.py) ===
-============================= test session starts ==============================
-platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
-rootdir: /home/claude/rl_lab
-plugins: platformdirs-4.13.5, anyio-4.15.1
-collecting ... collected 26 items
-
-test_rl_lab.py::test_single_transitions[start0-up-end0--1.0-False] PASSED [  3%]
-test_rl_lab.py::test_single_transitions[start1-right-end1--1.0-False] PASSED [  7%]
-test_rl_lab.py::test_single_transitions[start2-right-end2--0.1-False] PASSED [ 11%]
-test_rl_lab.py::test_single_transitions[start3-wait-end3--0.1-False] PASSED [ 15%]
-test_rl_lab.py::test_single_transitions[start4-right-end4-10.0-True] PASSED [ 19%]
-test_rl_lab.py::test_truncation_after_40_steps PASSED                    [ 23%]
-test_rl_lab.py::test_goal_on_step_40_is_termination_only PASSED          [ 26%]
-test_rl_lab.py::test_q_update[1.0-False-False-2.9-0.9] PASSED            [ 30%]
-test_rl_lab.py::test_q_update[5.0-True-False-5.0-1.32] PASSED            [ 34%]
-test_rl_lab.py::test_q_update[1.0-False-True-2.9-0.9] PASSED             [ 38%]
-test_rl_lab.py::test_greedy_evaluation_does_not_change_table PASSED      [ 42%]
-test_rl_lab.py::test_encoding_and_network_shape PASSED                   [ 46%]
-test_rl_lab.py::test_dqn_targets_loss_and_gradients PASSED               [ 50%]
-test_rl_lab.py::test_replay_buffer_wraps PASSED                          [ 53%]
-test_rl_lab.py::test_two_robot_moves[old0-3-2-new0--10.0-same-cell] PASSED [ 57%]
-test_rl_lab.py::test_two_robot_moves[old1-3-2-new1--10.0-swap] PASSED    [ 61%]
-test_rl_lab.py::test_two_robot_moves[old2-3-3-new2--0.1-None] PASSED     [ 65%]
-test_rl_lab.py::test_two_robot_moves[old3-0-4-new3--0.1-None] PASSED     [ 69%]
-test_rl_lab.py::test_two_robot_moves[old4-3-4-new4--10.0-same-cell] PASSED [ 73%]
-test_rl_lab.py::test_arrived_robot_stays_and_is_rewarded_once PASSED     [ 76%]
-test_rl_lab.py::test_both_arrive PASSED                                  [ 80%]
-test_rl_lab.py::test_last_arrival PASSED                                 [ 84%]
-test_rl_lab.py::test_invalid_moves_are_counted_per_robot PASSED          [ 88%]
-test_rl_lab.py::test_collision_with_arrived_robot PASSED                 [ 92%]
-test_rl_lab.py::test_two_robot_truncation PASSED                         [ 96%]
-test_rl_lab.py::test_hand_designed_route_is_valid PASSED                 [100%]
-
-============================== 26 passed in 1.37s ==============================

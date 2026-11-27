@@ -1,9 +1,9 @@
 """Tabular Q-learning for the two-room warehouse (Part I).
 
 Manual test mode (no training):
-    python q_learning.py --test 2 3 right
+    python src/q_learning.py --test 2 3 right
 Train and show the greedy route:
-    python q_learning.py
+    python src/q_learning.py
 """
 import argparse
 

@@ -1,4 +1,4 @@
-"""Environment, update-rule and loss tests. Run: python -m pytest -v test_rl_lab.py"""
+"""Environment, update-rule and loss tests. Run: python -m pytest -v tests"""
 import numpy as np
 import pytest
 import torch

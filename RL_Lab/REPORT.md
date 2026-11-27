@@ -2,14 +2,14 @@
 
 **Versions:** Python 3.13.18, NumPy 2.5.3, Matplotlib 3.11.2, PyTorch 2.15.0+cu132 (run on CPU, 1 thread), pytest 9.1.1
 **Seeds and budgets:** Q-learning seed 7, 1,500 episodes. One-robot DQN seed 7, 12,000 steps. Two-robot DQN seed 7, 60,000 steps (required run), plus seed 8 with 60,000 and seed 7 with 120,000.
-**Reproduce:** `python -m pytest -v test_rl_lab.py`, then `python run_lab.py` (writes the logs and figures). `results.txt` holds that output followed by the test output.
+**Reproduce:** `./run_all.sh` from this folder. It writes `results/run_output.txt`, the figures and `results/pytest.txt`.
 
 | File | Contents |
 |---|---|
-| `q_learning.py` | environment, tabular agent, manual test mode |
-| `dqn.py` | one-robot DQN, two-robot environment and joint DQN |
-| `test_rl_lab.py` | environment, update, loss and collision tests |
-| `run_lab.py` | all experiments and figures |
+| `src/q_learning.py` | environment, tabular agent, manual test mode |
+| `src/dqn.py` | one-robot DQN, two-robot environment and joint DQN |
+| `tests/test_rl_lab.py` | environment, update, loss and collision tests |
+| `src/run_lab.py` | all experiments and figures |
 
 ## 1. Single-robot MDP (Task 1)
 
@@ -50,7 +50,7 @@ See `prompts.md`.
 
 ## 4. Tests (Task 4)
 
-All 26 tests passed (full output at the end of `results.txt`).
+All 26 tests passed (full output in `results/pytest.txt`).
 
 ### Environment
 
@@ -78,7 +78,7 @@ Only the **terminal** case ignores the next-state value. The tests also check th
 
 | Concept | Location |
 |---|---|
-| State and action representation | `ACTIONS`, `MOVES`, `state_index` in `q_learning.py` |
+| State and action representation | `ACTIONS`, `MOVES`, `state_index` in `src/q_learning.py` |
 | Reward and termination | `Warehouse.step` |
 | Epsilon-greedy choice | `epsilon_greedy` |
 | TD target and table update | `td_target`, `q_update` |
@@ -86,11 +86,11 @@ Only the **terminal** case ignores the next-state value. The tests also check th
 
 ## 5. Q-learning results (Task 5)
 
-![Q-learning training](q_learning_training.png)
+![Q-learning training](results/q_learning_training.png)
 
 Moving-average window: 50 episodes. Over the last 100 training episodes, success was 100% and mean return 9.654.
 
-![Greedy trajectory](q_greedy_trajectory.png)
+![Greedy trajectory](results/q_greedy_trajectory.png)
 
 Greedy path from (2,0): (2,0) → (2,1) → (2,2) → (2,3) → (2,4). It has **4 steps**, equal to the shortest route, with return 9.70. The learned Q((2,0), right) = 8.288 agrees with the discounted return of that route, −0.1(1 + 0.95 + 0.95²) + 0.95³·10 ≈ 8.29.
 
@@ -136,7 +136,7 @@ The test uses real networks with fixed outputs (all weights zero, chosen output 
 
 Expected loss = 34.10 / 3 ≈ 11.367, which the program matches. The targets carry no gradient, the target network receives none, and unrecorded output actions get zero output-bias gradient.
 
-### Code locations (`dqn.py`)
+### Code locations (`src/dqn.py`)
 
 | Concept | Location |
 |---|---|
@@ -148,7 +148,7 @@ Expected loss = 34.10 / 3 ≈ 11.367, which the program matches. The targets car
 
 ### Results
 
-![DQN training](dqn_training.png)
+![DQN training](results/dqn_training.png)
 
 2,875 optimizer updates; success over the last 100 training episodes was 100%, mean return 9.659.
 
@@ -195,7 +195,7 @@ Also tested: entering a waiting robot's cell, collision with an arrived robot, a
 | seed 8, 60k | 0.000 / 0.065 / 0.935 | **timeout** (40 steps, 0 invalid) |
 | seed 7, 120k | 0.985 / 0.015 / 0.000 | **success** (7 steps, 0 invalid) |
 
-![Two-robot trajectories](two_robot_trajectory.png)
+![Two-robot trajectories](results/two_robot_trajectory.png)
 
 **Required run (failed), greedy positions.** After t = 12, B alternates between the two cells until the cutoff.
 
